@@ -1,0 +1,85 @@
+==============================================================================
+TASK 4: MACHINE LEARNING SENTIMENT ANALYSIS RESULTS
+Course: IT414 - IT Elective 3 (Track 2) | Domain: VP Sara Duterte Impeachment Trial
+Source: Reddit r/Philippines Megathread Comments
+==============================================================================
+
+1. DATASET & FEATURE EXTRACTION CONFIGURATION
+------------------------------------------------------------------------------
+Total Preprocessed Comments : 2000
+Train / Test Split          : 80% Train (1600) / 20% Test (400), Stratified (random_state=42)
+Feature Vectorizer          : TfidfVectorizer(ngram_range=(1,2), max_features=5000, min_df=2, sublinear_tf=True)
+Extracted TF-IDF Vocabulary : 3599 features (fitted on training fold only — zero data leakage)
+Class Distribution (Full)   : Positive=946 (47.3%)  Neutral=646 (32.3%)  Negative=408 (20.4%)
+
+2. SUMMARY BENCHMARK (HELD-OUT 20% TEST SET, n = 400)
+------------------------------------------------------------------------------
+Model / Approach                 Accuracy    Prec(W)     Rec(W)      F1(W)    F1(M)   5-CV Acc
+------------------------------------------------------------------------------
+Logistic Regression                61.25%     0.6077     0.6125     0.5965   0.5576     58.30%
+Multinomial Naive Bayes            56.50%     0.6679     0.5650     0.4954   0.4238     53.70%
+------------------------------------------------------------------------------
+VADER (Lexicon)                (reference)          —          —          —        —        N/A
+TextBlob (Lexicon)                 56.50%     0.5877     0.5650     0.5657   0.5461        N/A
+AFINN (Lexicon)                    70.95%     0.7509     0.7095     0.7122   0.7041        N/A
+------------------------------------------------------------------------------
+BEST MODEL: Logistic Regression (Test Accuracy = 61.25%, Weighted F1 = 0.5965)
+
+3. DETAILED CLASSIFICATION REPORTS
+------------------------------------------------------------------------------
+
+>>> LOGISTIC REGRESSION <<<
+              precision    recall  f1-score   support
+
+    Negative       0.55      0.32      0.40        82
+     Neutral       0.63      0.53      0.57       129
+    Positive       0.62      0.80      0.70       189
+
+    accuracy                           0.61       400
+   macro avg       0.60      0.55      0.56       400
+weighted avg       0.61      0.61      0.60       400
+Confusion Matrix (Rows=Actual, Cols=Predicted [Negative, Neutral, Positive]):
+                       Pred_Neg   Pred_Neu   Pred_Pos
+  Actual_Negative              26         14         42
+  Actual_Neutral                9         68         52
+  Actual_Positive              12         26        151
+
+
+>>> MULTINOMIAL NAIVE BAYES <<<
+              precision    recall  f1-score   support
+
+    Negative       0.86      0.07      0.13        82
+     Neutral       0.75      0.33      0.46       129
+    Positive       0.53      0.94      0.67       189
+
+    accuracy                           0.56       400
+   macro avg       0.71      0.45      0.42       400
+weighted avg       0.67      0.56      0.50       400
+Confusion Matrix (Rows=Actual, Cols=Predicted [Negative, Neutral, Positive]):
+                       Pred_Neg   Pred_Neu   Pred_Pos
+  Actual_Negative               6          3         73
+  Actual_Neutral                0         43         86
+  Actual_Positive               1         11        177
+
+5. TRANSPARENCY BENCHMARK: VADER PSEUDO-LABEL TRAINING
+------------------------------------------------------------------------------
+If Logistic Regression is trained on VADER pseudo-labels (as done here):
+  - Agreement with VADER test labels : 61.25% (Weighted F1 = 0.5965)
+  - TextBlob agrees with VADER on    : 56.5% of all comments
+  - AFINN agrees with VADER on       : 71.0% of all comments
+  Insight: Training ML on English-only lexicon labels causes ML to inherit
+  the lexicon's Tagalog blindness and sarcasm errors. Bilingual
+  ground-truth training would enable TF-IDF + ML to learn authentic
+  Filipino/Taglish sentiment patterns.
+
+6. UNSUPERVISED ML BONUS: K-MEANS CLUSTERING ON TF-IDF (k=3)
+------------------------------------------------------------------------------
+  Cluster 0 (n=132, 6.6%)
+    Sentiment Mix : Negative=9.1%  Neutral=49.2%  Positive=41.7%
+    Top TF-IDF Terms: impeached, house of, by, house, crocs, impeached by, by the, the house
+  Cluster 1 (n=1250, 62.5%)
+    Sentiment Mix : Negative=19.4%  Neutral=33.1%  Positive=47.4%
+    Top TF-IDF Terms: is, the, you, gma, that, to, what, news
+  Cluster 2 (n=618, 30.9%)
+    Sentiment Mix : Negative=24.8%  Neutral=27.0%  Positive=48.2%
+    Top TF-IDF Terms: the, senate, in, the senate, in the, to, it, will

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis Project - Comprehensive Code Walkthrough & Line-by-Line Guide</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --bg: #ffffff;
+            --text: #2c3e50;
+            --code-bg: #f8f9fa;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #334155;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .no-print-bar {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .print-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .print-btn:hover {
+            background: #1d4ed8;
+        }
+
+        h1 {
+            color: #0f172a;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 12px;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            color: #1e293b;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+            font-size: 22px;
+            margin-top: 40px;
+            page-break-before: always;
+        }
+
+        h2:first-of-type {
+            page-break-before: avoid;
+        }
+
+        h3 {
+            color: #2563eb;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 8px;
+        }
+
+        h4 {
+            color: #475569;
+            font-size: 15px;
+            margin-top: 15px;
+            margin-bottom: 4px;
+        }
+
+        .meta-box {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 14px 18px;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .meta-box p {
+            margin: 4px 0;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 14px;
+            overflow-x: auto;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #0f172a;
+        }
+
+        code {
+            background-color: var(--code-bg);
+            border: 1px solid #e2e8f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 13px;
+        }
+
+        pre code {
+            border: none;
+            padding: 0;
+            background: none;
+        }
+
+        .explanation-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 14px 18px;
+            margin: 12px 0 24px 0;
+        }
+
+        .output-box {
+            background: #f8fafc;
+            border-left: 4px solid #10b981;
+            padding: 10px 14px;
+            margin-top: 10px;
+            border-radius: 0 4px 4px 0;
+            font-family: Consolas, monospace;
+            font-size: 12.5px;
+            color: #0f172a;
+            white-space: pre-wrap;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 13.5px;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        blockquote {
+            background-color: #f8fafc;
+            border-left: 4px solid #64748b;
+            margin: 15px 0;
+            padding: 12px 18px;
+            font-style: italic;
+            color: #334155;
+            border-radius: 0 6px 6px 0;
+        }
+
+        ul, ol {
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                font-size: 12px;
+                color: #000;
+            }
+            .no-print-bar {
+                display: none !important;
+            }
+            h2 {
+                page-break-before: always;
+            }
+            pre, .explanation-box, table {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="no-print-bar">
+        <div>
+            <strong>📄 Printable PDF Guide</strong>
+            <span style="color: #64748b; font-size: 13px; margin-left: 8px;">Click button or press Ctrl+P to export as clean PDF</span>
+        </div>
+        <button class="print-btn" onclick="window.print()">🖨️ Save as PDF / Print</button>
+    </div>
+
+    <h1>Comprehensive Sentiment Analysis Code Walkthrough</h1>
+
+    <div class="meta-box">
+        <p><strong>Course:</strong> IT414 – IT Elective 3 (Track 2) | Section: IT4R8</p>
+        <p><strong>Domain:</strong> Public Sentiment on the Impeachment Trial of VP Sara Duterte (Reddit r/Philippines Megathread)</p>
+        <p><strong>Repository:</strong> <code>isara-Sentiment-Analysis</code></p>
+        <p><strong>Tasks Covered:</strong> Task 1 (Data Collection), Task 2 (Preprocessing), Task 3 (Lexicon Sentiment), Task 4 (Machine Learning), Task 5 (Comparative Analysis)</p>
+    </div>
+
+    <!-- TASK 1 -->
+    <h2>Task 1: Data Collection & Ethical Anonymization</h2>
+    <p><strong>Notebook:</strong> <code>notebooks/task1_data_collection.ipynb</code> | <strong>Deliverable:</strong> <code>output/raw_comments.csv</code></p>
+    <p><strong>Objective:</strong> Ingest scraped social media comments, inspect dataset properties, enforce privacy ethics by removing usernames and profile links, and export an anonymized raw dataset.</p>
+
+    <h3>Cell 1: Library Imports</h3>
+    <pre><code>import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import os</code></pre>
+    <div class="explanation-box">
+        <ul>
+            <li><code>import pandas as pd</code>: Loads the Pandas library for tabular data manipulation via DataFrames.</li>
+            <li><code>import matplotlib.pyplot as plt</code>: Provides graph plotting and figure creation functions.</li>
+            <li><code>import seaborn as sns</code>: High-level visualization library for aesthetic statistical graphics.</li>
+            <li><code>import os</code>: Safe filesystem operations (e.g., creating destination folders).</li>
+        </ul>
+        <strong>Supposed Output:</strong> None (clean execution).
+    </div>
+
+    <h3>Cell 2 & 3: Ingesting Raw Scraped Comments & Inspection</h3>
+    <pre><code>raw_df = pd.read_csv('../dataset/original_comments.csv')
+raw_df.head()
+
+print('Shape:', raw_df.shape)
+raw_df.info()</code></pre>
+    <div class="explanation-box">
+        <ul>
+            <li><code>pd.read_csv(...)</code>: Reads the CSV file of scraped Reddit comments into a DataFrame.</li>
+            <li><code>raw_df.shape</code>: Confirms dimensions: 2,000 rows and 4 columns.</li>
+            <li><code>raw_df.info()</code>: Displays data types (all <code>object</code> / strings) and confirms no null rows exist.</li>
+        </ul>
+        <div class="output-box">Shape: (2000, 4)
+Data columns: ['Original Comment', 'Date', 'Source Link', 'Platform'] (2000 non-null)</div>
+    </div>
+
+    <h3>Cell 6: Ethical Privacy Filtering</h3>
+    <pre><code>clean_meta = trans_df[['English Translation', 'Date']].copy()
+clean_meta.columns = ['text', 'date']
+clean_meta.head()</code></pre>
+    <div class="explanation-box">
+        <ul>
+            <li><code>trans_df[['English Translation', 'Date']].copy()</code>: Enforces privacy by discarding source links, platform tags, and personal metadata. Only the comment text and timestamp are retained.</li>
+            <li><code>clean_meta.columns = ['text', 'date']</code>: Standardizes column naming across the pipeline.</li>
+        </ul>
+        <div class="output-box">Supposed Output: 5 rows containing only 'text' and 'date'.</div>
+    </div>
+
+    <h3>Cell 8: Saving Task 1 Deliverable</h3>
+    <pre><code>os.makedirs('../output', exist_ok=True)
+clean_meta.to_csv('../output/raw_comments.csv', index=False)
+print('Saved to output/raw_comments.csv')</code></pre>
+    <div class="explanation-box">
+        <ul>
+            <li>Exports the privacy-filtered dataset to <code>output/raw_comments.csv</code> with <code>index=False</code> so no extra index column is written.</li>
+        </ul>
+    </div>
+
+    <!-- TASK 2 -->
+    <h2>Task 2: Text Preprocessing Pipeline</h2>
+    <p><strong>Notebook:</strong> <code>notebooks/task2_preprocessing.ipynb</code> | <strong>Deliverable:</strong> <code>output/cleaned_comments.csv</code></p>
+    <p><strong>Objective:</strong> Transform noisy raw text into normalized tokens through four standard stages: Cleaning (regex) → Tokenization → Stopword Removal → Lemmatization.</p>
+
+    <h3>Cell 1 & 2: Loading NLP Modules & Corpora</h3>
+    <pre><code>import re, nltk
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import WordNetLemmatizer
+
+nltk.download('punkt')
+nltk.download('stopwords')
+nltk.download('wordnet')
+nltk.download('omw-1.4')</code></pre>
+    <div class="explanation-box">
+        <ul>
+            <li><code>import re</code>: Regular expressions for pattern-matching substitutions.</li>
+            <li><code>word_tokenize</code>: Unsupervised sentence/word segmenter from NLTK.</li>
+            <li><code>stopwords</code>: Curated list of English grammatical filler words (*the, is, at, which*).</li>
+            <li><code>WordNetLemmatizer</code>: Morphy engine mapping inflected words to dictionary roots (*witnesses* → *witness*).</li>
+            <li><code>nltk.download(...)</code>: Ensures all grammatical rule files are saved locally.</li>
+        </ul>
+    </div>
+
+    <h3>Cell 4: Step 1 – Regex Cleaning Function</h3>
+    <pre><code>def clean_text(text):
+    text = re.sub(r'http\S+|www\.\S+', '', str(text))  # Strip URLs
+    text = re.sub(r'[^a-zA-Z\s]', '', text)            # Keep only letters and spaces
+    text = text.lower()                                 # Lowercase conversion
+    text = text.strip()                                 # Remove whitespace edges
+    text = re.sub(r'\s+', ' ', text)                   # Collapse multiple spaces
+    return text
+
+df['cleaned'] = df['text'].apply(clean_text)</code></pre>
+    <div class="explanation-box">
+        <ul>
+            <li>Eliminates web links, punctuation symbols, numbers, and excess spacing so downstream vectorizers see uniform vocabulary.</li>
+        </ul>
+    </div>
+
+    <h3>Cell 5: Step 2 – Tokenization</h3>
+    <pre><code>df['tokens'] = df['cleaned'].apply(word_tokenize)</code></pre>
+    <div class="explanation-box">
+        <ul>
+            <li>Converts clean strings into Python lists of individual words: <code>"i love my job"</code> → <code>['i', 'love', 'my', 'job']</code>.</li>
+        </ul>
+    </div>
+
+    <h3>Cell 6: Step 3 – Stopword Removal</h3>
+    <pre><code>stop_words = set(stopwords.words('english'))
+
+def remove_stopwords(token_list):
+    return [word for word in token_list if word not in stop_words]
+
+df['tokens_no_stop'] = df['tokens'].apply(remove_stopwords)</code></pre>
+    <div class="explanation-box">
+        <ul>
+            <li>Discards non-discriminative grammatical words, dramatically reducing vocabulary dimensionality.</li>
+        </ul>
+    </div>
+
+    <h3>Cell 7: Step 4 – Lemmatization</h3>
+    <pre><code>lemmatizer = WordNetLemmatizer()
+
+def lemmatize_tokens(token_list):
+    return [lemmatizer.lemmatize(word) for word in token_list]
+
+df['lemmatized'] = df['tokens_no_stop'].apply(lemmatize_tokens)</code></pre>
+    <div class="explanation-box">
+        <ul>
+            <li>Reduces inflected and plural forms to canonical lemmas (e.g., <em>lawyers</em> → <em>lawyer</em>, <em>trials</em> → <em>trial</em>).</li>
+        </ul>
+    </div>
+
+    <h3>Cell 8 & 12: Reconstruction & Deliverable Export</h3>
+    <pre><code>df['processed_text'] = df['lemmatized'].apply(lambda tokens: ' '.join(tokens))
+df[output_cols].to_csv('../output/cleaned_comments.csv', index=False)</code></pre>
+    <div class="explanation-box">
+        <ul>
+            <li>Reassembles tokens into a single clean string per comment and exports <code>output/cleaned_comments.csv</code>.</li>
+        </ul>
+    </div>
+
+    <!-- TASK 3 -->
+    <h2>Task 3: Lexicon-Based Sentiment Analysis</h2>
+    <p><strong>Notebook:</strong> <code>notebooks/task3_lexicon_sentiment.ipynb</code> | <strong>Deliverables:</strong> <code>output/lexicon_results.csv</code> & charts</p>
+    <p><strong>Objective:</strong> Score all comments using rule-based/dictionary engines (VADER, TextBlob, AFINN) without model training.</p>
+
+    <h3>Cell 3: VADER Scoring & Polarity Categorization</h3>
+    <pre><code>vader = SentimentIntensityAnalyzer()
+
+df['vader_score'] = df['text'].apply(lambda t: vader.polarity_scores(str(t))['compound'])
+
+def vader_label(score):
+    if score >= 0.05:   return 'Positive'
+    elif score <= -0.05: return 'Negative'
+    else:               return 'Neutral'
+
+df['vader_label'] = df['vader_score'].apply(vader_label)</code></pre>
+    <div class="explanation-box">
+        <ul>
+            <li>Calculates the compound score in $[-1.0, +1.0]$ considering word valence, capitalization, and punctuation.</li>
+            <li>Applies official VADER cutoff thresholds ($\ge 0.05 \implies$ Pos, $\le -0.05 \implies$ Neg).</li>
+        </ul>
+        <div class="output-box">Positive: 946 (47.3%) | Neutral: 646 (32.3%) | Negative: 408 (20.4%)</div>
+    </div>
+
+    <h3>Cell 4 & 5: TextBlob & AFINN Scoring</h3>
+    <pre><code># TextBlob (Polarity: -1.0 to +1.0)
+df['textblob_score'] = df['text'].apply(lambda t: TextBlob(str(t)).sentiment.polarity)
+
+# AFINN (Raw Integer Sum)
+afinn = Afinn()
+df['afinn_score'] = df['text'].apply(lambda t: afinn.score(str(t)))</code></pre>
+    <div class="explanation-box">
+        <ul>
+            <li>TextBlob uses pattern analyzer polarity. AFINN uses integer word-lookup matching.</li>
+            <li>Scores &gt; 0 are labeled Positive; scores &lt; 0 are labeled Negative; exact 0 is labeled Neutral.</li>
+        </ul>
+        <div class="output-box">TextBlob Distribution: Positive: 885 | Neutral: 677 | Negative: 438
+AFINN Distribution:    Positive: 818 | Neutral: 778 | Negative: 404</div>
+    </div>
+
+    <!-- TASK 4 -->
+    <h2>Task 4: Machine Learning Sentiment Analysis</h2>
+    <p><strong>Notebook:</strong> <code>notebooks/task4_ml_sentiment.ipynb</code> | <strong>Deliverables:</strong> <code>output/ml_results.txt</code>, <code>confusion_matrix.png</code></p>
+    <p><strong>Objective:</strong> Build TF-IDF feature matrices, train Logistic Regression and Multinomial Naive Bayes, evaluate with 5-fold CV, confusion matrices, and feature importance.</p>
+
+    <h3>Cell 3: Stratified 80/20 Train/Test Split</h3>
+    <pre><code>X = df['text'].fillna('')
+y = df['vader_label']
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)</code></pre>
+    <div class="explanation-box">
+        <ul>
+            <li>Splits 1,600 training comments (80%) and 400 held-out test comments (20%).</li>
+            <li><code>stratify=y</code>: Preserves class proportions (47.3% Pos, 32.3% Neu, 20.4% Neg) across train and test sets.</li>
+        </ul>
+    </div>
+
+    <h3>Cell 4: TF-IDF Feature Extraction (No Data Leakage)</h3>
+    <pre><code>tfidf = TfidfVectorizer(
+    ngram_range=(1, 2),
+    max_features=5000,
+    min_df=2,
+    sublinear_tf=True
+)
+
+X_train_tfidf = tfidf.fit_transform(X_train)
+X_test_tfidf  = tfidf.transform(X_test)</code></pre>
+    <div class="explanation-box">
+        <ul>
+            <li><code>ngram_range=(1, 2)</code>: Extracts unigrams (*senate*) and bigrams (*impeached by*).</li>
+            <li><code>sublinear_tf=True</code>: Logarithmic scaling ($1 + \log(\text{tf})$) dampens common terms.</li>
+            <li><code>fit_transform(X_train)</code>: Fits vocabulary strictly on training fold. Test set is transformed only.</li>
+        </ul>
+        <div class="output-box">Extracted TF-IDF Vocabulary: 3,599 features. Matrix shape: (1600, 3599).</div>
+    </div>
+
+    <h3>Cell 5 & 6: Training & 5-Fold Cross-Validation</h3>
+    <pre><code># Logistic Regression
+lr_model = LogisticRegression(max_iter=1000, random_state=42, C=1.0)
+lr_model.fit(X_train_tfidf, y_train)
+
+# Multinomial Naive Bayes
+nb_model = MultinomialNB()
+nb_model.fit(X_train_tfidf, y_train)
+
+# 5-Fold Stratified Cross-Validation via Pipeline
+cv_lr = cross_val_score(pipe_lr, X, y, cv=cv, scoring='accuracy').mean()
+cv_nb = cross_val_score(pipe_nb, X, y, cv=cv, scoring='accuracy').mean()</code></pre>
+    <div class="explanation-box">
+        <ul>
+            <li>Fits models on training fold and performs stratified 5-fold CV across the whole dataset.</li>
+        </ul>
+        <div class="output-box">Logistic Regression: 61.25% Test Acc | 0.5965 F1(W) | 58.30% 5-CV Acc
+Multinomial Naive Bayes: 56.50% Test Acc | 0.4954 F1(W) | 53.70% 5-CV Acc</div>
+    </div>
+
+    <h3>Summary Benchmark Table</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Model / Approach</th>
+                <th>Accuracy</th>
+                <th>Prec (W)</th>
+                <th>Rec (W)</th>
+                <th>F1 (W)</th>
+                <th>5-Fold CV</th>
+                <th>Key Assessment</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Logistic Regression</strong></td>
+                <td><strong>61.25%</strong></td>
+                <td><strong>0.6077</strong></td>
+                <td><strong>0.6125</strong></td>
+                <td><strong>0.5965</strong></td>
+                <td><strong>58.30%</strong></td>
+                <td><strong>Best ML Model</strong> (balanced across all 3 classes)</td>
+            </tr>
+            <tr>
+                <td><strong>Multinomial Naive Bayes</strong></td>
+                <td>56.50%</td>
+                <td>0.6679</td>
+                <td>0.5650</td>
+                <td>0.4954</td>
+                <td>53.70%</td>
+                <td>Severe minority collapse (Neg recall = 0.07)</td>
+            </tr>
+            <tr>
+                <td><strong>AFINN (Lexicon)</strong></td>
+                <td>70.95%</td>
+                <td>0.7509</td>
+                <td>0.7095</td>
+                <td>0.7122</td>
+                <td>N/A</td>
+                <td>Word-match agreement with VADER labels</td>
+            </tr>
+            <tr>
+                <td><strong>TextBlob (Lexicon)</strong></td>
+                <td>56.50%</td>
+                <td>0.5877</td>
+                <td>0.5650</td>
+                <td>0.5657</td>
+                <td>N/A</td>
+                <td>Dictionary-level polarity agreement</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- TASK 5 -->
+    <h2>Task 5: Comparative Analysis & Critical Discussion</h2>
+    <p><strong>Notebook:</strong> <code>notebooks/task5_comparative_analysis.ipynb</code> | <strong>Deliverables:</strong> Synthesis Charts & Report</p>
+
+    <h3>1. Which Method Performed Best?</h3>
+    <blockquote>
+        <strong>Logistic Regression</strong> achieved the highest overall predictive performance across all supervised metrics on the held-out 20% test set (n = 400), attaining a <strong>61.25% Test Accuracy</strong>, a <strong>0.6077 Weighted Precision</strong>, a <strong>0.6125 Weighted Recall</strong>, and a <strong>0.5965 Weighted F1-score</strong> (backed by a <strong>58.30% 5-fold cross-validation accuracy</strong>). It substantially outmatched Multinomial Naive Bayes (56.50% Accuracy, 0.4954 Weighted F1), which suffered from extreme class collapse on the minority Negative sentiment class—achieving an unviable recall of only 0.07 (predicting only 6 out of 82 negative test instances) due to strong prior bias toward the majority class. Logistic Regression handled the multi-class feature space much more gracefully, leveraging soft linear decision boundaries over sublinear TF-IDF n-gram weights to capture nuanced indicators across Negative (F1 = 0.40), Neutral (F1 = 0.57), and Positive (F1 = 0.70) classes without ignoring minority signals.
+    </blockquote>
+
+    <h3>2. Why Did Lexicons Differ from Machine Learning?</h3>
+    <blockquote>
+        Lexicon-based methods differed sharply from Machine Learning primarily because the Reddit comments in our 2,000-comment dataset heavily incorporate code-switched Taglish, Philippine political slang, and pervasive trial sarcasm, whereas VADER, TextBlob, and AFINN rely on static, context-free English dictionaries. Consequently, generic lexicons struggled with legal and domain-specific political terms like <em>kakampink</em>, <em>vinluan</em>, <em>impeachment</em>, <em>witness</em>, and <em>defense</em>, either scoring them as neutral or miscalculating their polarities. Most notably, VADER severely misread Filipino political sarcasm—where netizens combined internet laughter (<em>"hahahaha"</em>, <em>"burst out laughing"</em>) and ironic mock-praise (such as <em>"napapa-'I love my job' nalang ba siya kada pupunta sa Senate?"</em> or <em>"siya lang isa sa magaling sa Defense"</em>)—as genuine happiness and satisfaction. This artificially inflated VADER’s Positive share to a dominant <strong>47.3% (946 comments)</strong>, despite the comments expressing satirical contempt and mockery toward trial participants. In contrast, TF-IDF + Logistic Regression learned authentic trial unigrams and bigrams (<em>senate</em>, <em>house of</em>, <em>impeached by</em>, <em>defense</em>, <em>prosecution</em>) directly from empirical distributions, allowing it to evaluate contextual phrase combinations rather than isolated words and outperforming Multinomial Naive Bayes by <strong>+4.75 percentage points</strong> in test accuracy and <strong>+0.1011 in weighted F1-score</strong>.
+    </blockquote>
+
+    <h3>3. What is the Emotional Distribution of Your Domain?</h3>
+    <blockquote>
+        Across the 2,000 comments extracted from the r/Philippines VP Sara Duterte impeachment megathread, the baseline lexicon distribution mapped to <strong>47.3% Positive (n = 946)</strong>, <strong>32.3% Neutral (n = 646)</strong>, and <strong>20.4% Negative (n = 408)</strong>. While an impeachment trial is fundamentally a tense political conflict, the high positive and neutral proportions reflect two key domain dynamics: first, substantial factual and procedural commentary analyzing Senate schedules, legal procedures, and cross-examinations; and second, the widespread use of celebratory and satirical humor among Filipino netizens. Rather than solemn civic outrage, public discourse on Reddit manifested as collective amusement and satirical cheering whenever the defense team stumbled or prosecution cross-examinations landed effectively. Thus, the superficial "positivity" detected by lexicon algorithms actually represents high-arousal political satire, ridicule, and spectacle engagement rather than genuine institutional approval.
+    </blockquote>
+
+    <h2>Summary of Deliverable Files</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Task</th>
+                <th>Notebook</th>
+                <th>Deliverable File</th>
+                <th>Key Visualizations Produced</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Task 1</strong></td>
+                <td><code>task1_data_collection.ipynb</code></td>
+                <td><code>output/raw_comments.csv</code></td>
+                <td><code>comments_per_date.png</code></td>
+            </tr>
+            <tr>
+                <td><strong>Task 2</strong></td>
+                <td><code>task2_preprocessing.ipynb</code></td>
+                <td><code>output/cleaned_comments.csv</code></td>
+                <td><code>token_distribution.png</code>, <code>top_words.png</code></td>
+            </tr>
+            <tr>
+                <td><strong>Task 3</strong></td>
+                <td><code>task3_lexicon_sentiment.ipynb</code></td>
+                <td><code>output/lexicon_results.csv</code></td>
+                <td><code>lexicon_distribution.png</code>, <code>lexicon_score_histograms.png</code>, <code>lexicon_pie_charts.png</code></td>
+            </tr>
+            <tr>
+                <td><strong>Task 4</strong></td>
+                <td><code>task4_ml_sentiment.ipynb</code></td>
+                <td><code>output/ml_results.txt</code></td>
+                <td><code>confusion_matrix.png</code>, <code>model_comparison.png</code>, <code>top_features_per_class.png</code>, <code>kmeans_clusters.png</code></td>
+            </tr>
+            <tr>
+                <td><strong>Task 5</strong></td>
+                <td><code>task5_comparative_analysis.ipynb</code></td>
+                <td>Presentation Synthesis Report</td>
+                <td><code>comparative_lexicon_bar.png</code>, <code>kappa_agreement_heatmap.png</code>, <code>emotional_distribution.png</code>, <code>comparative_summary.png</code></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
