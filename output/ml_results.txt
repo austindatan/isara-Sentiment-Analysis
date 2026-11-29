@@ -1,7 +1,7 @@
 ==============================================================================
 TASK 4: MACHINE LEARNING SENTIMENT ANALYSIS RESULTS
-Course: IT414 - IT Elective 3 (Track 2) | Domain: VP Sara Duterte Impeachment Trial
-Source: Reddit r/Philippines Megathread Comments
+Course: IT414 - IT Elective 3 (Track 2) | Section: IT4R8
+Domain: VP Sara Duterte Impeachment Trial Across 5 Social Media Platforms
 ==============================================================================
 
 1. DATASET & FEATURE EXTRACTION CONFIGURATION
@@ -9,21 +9,17 @@ Source: Reddit r/Philippines Megathread Comments
 Total Preprocessed Comments : 2000
 Train / Test Split          : 80% Train (1600) / 20% Test (400), Stratified (random_state=42)
 Feature Vectorizer          : TfidfVectorizer(ngram_range=(1,2), max_features=5000, min_df=2, sublinear_tf=True)
-Extracted TF-IDF Vocabulary : 3599 features (fitted on training fold only — zero data leakage)
-Class Distribution (Full)   : Positive=946 (47.3%)  Neutral=646 (32.3%)  Negative=408 (20.4%)
+Extracted TF-IDF Vocabulary : 3581 features (fitted on training fold only â€” zero data leakage)
+Class Distribution (Full)   : Neutral=946 (47.3%)  Negative=841 (42.0%)  Positive=213 (10.7%)
 
 2. SUMMARY BENCHMARK (HELD-OUT 20% TEST SET, n = 400)
 ------------------------------------------------------------------------------
-Model / Approach                 Accuracy    Prec(W)     Rec(W)      F1(W)    F1(M)   5-CV Acc
+Classifier (TF-IDF)              Accuracy    Prec(W)     Rec(W)      F1(W)    F1(M)   5-CV Acc
 ------------------------------------------------------------------------------
-Logistic Regression                61.25%     0.6077     0.6125     0.5965   0.5576     58.30%
-Multinomial Naive Bayes            56.50%     0.6679     0.5650     0.4954   0.4238     53.70%
+Logistic Regression *              66.25%      0.685      0.662      0.651    0.587     66.65%
+Multinomial Naive Bayes            63.00%      0.669      0.630      0.605    0.494     62.45%
 ------------------------------------------------------------------------------
-VADER (Lexicon)                (reference)          —          —          —        —        N/A
-TextBlob (Lexicon)                 56.50%     0.5877     0.5650     0.5657   0.5461        N/A
-AFINN (Lexicon)                    70.95%     0.7509     0.7095     0.7122   0.7041        N/A
-------------------------------------------------------------------------------
-BEST MODEL: Logistic Regression (Test Accuracy = 61.25%, Weighted F1 = 0.5965)
+BEST MODEL: Logistic Regression (Test Accuracy = 66.25%, Weighted F1 = 0.6511)
 
 3. DETAILED CLASSIFICATION REPORTS
 ------------------------------------------------------------------------------
@@ -31,55 +27,50 @@ BEST MODEL: Logistic Regression (Test Accuracy = 61.25%, Weighted F1 = 0.5965)
 >>> LOGISTIC REGRESSION <<<
               precision    recall  f1-score   support
 
-    Negative       0.55      0.32      0.40        82
-     Neutral       0.63      0.53      0.57       129
-    Positive       0.62      0.80      0.70       189
+    Negative       0.68      0.66      0.67       168
+     Neutral       0.64      0.76      0.69       189
+    Positive       0.92      0.26      0.40        43
 
-    accuracy                           0.61       400
-   macro avg       0.60      0.55      0.56       400
-weighted avg       0.61      0.61      0.60       400
+    accuracy                           0.66       400
+   macro avg       0.74      0.56      0.59       400
+weighted avg       0.68      0.66      0.65       400
 Confusion Matrix (Rows=Actual, Cols=Predicted [Negative, Neutral, Positive]):
                        Pred_Neg   Pred_Neu   Pred_Pos
-  Actual_Negative              26         14         42
-  Actual_Neutral                9         68         52
-  Actual_Positive              12         26        151
+  Actual_Negative             111         57          0
+  Actual_Neutral               45        143          1
+  Actual_Positive               7         25         11
 
 
 >>> MULTINOMIAL NAIVE BAYES <<<
               precision    recall  f1-score   support
 
-    Negative       0.86      0.07      0.13        82
-     Neutral       0.75      0.33      0.46       129
-    Positive       0.53      0.94      0.67       189
+    Negative       0.66      0.62      0.64       168
+     Neutral       0.61      0.76      0.67       189
+    Positive       1.00      0.09      0.17        43
 
-    accuracy                           0.56       400
-   macro avg       0.71      0.45      0.42       400
-weighted avg       0.67      0.56      0.50       400
+    accuracy                           0.63       400
+   macro avg       0.75      0.49      0.49       400
+weighted avg       0.67      0.63      0.61       400
 Confusion Matrix (Rows=Actual, Cols=Predicted [Negative, Neutral, Positive]):
                        Pred_Neg   Pred_Neu   Pred_Pos
-  Actual_Negative               6          3         73
-  Actual_Neutral                0         43         86
-  Actual_Positive               1         11        177
+  Actual_Negative             105         63          0
+  Actual_Neutral               46        143          0
+  Actual_Positive               9         30          4
 
-5. TRANSPARENCY BENCHMARK: VADER PSEUDO-LABEL TRAINING
+4. TOP DISCRIMINATIVE TF-IDF FEATURES (LOGISTIC REGRESSION COEFFICIENTS)
 ------------------------------------------------------------------------------
-If Logistic Regression is trained on VADER pseudo-labels (as done here):
-  - Agreement with VADER test labels : 61.25% (Weighted F1 = 0.5965)
-  - TextBlob agrees with VADER on    : 56.5% of all comments
-  - AFINN agrees with VADER on       : 71.0% of all comments
-  Insight: Training ML on English-only lexicon labels causes ML to inherit
-  the lexicon's Tagalog blindness and sarcasm errors. Bilingual
-  ground-truth training would enable TF-IDF + ML to learn authentic
-  Filipino/Taglish sentiment patterns.
+  Negative    : hahaha (+2.51), haha (+2.21), hahahaha (+1.97), crocs (+1.89), crocodiles (+1.79), corrupt (+1.47), convicted (+1.39), the crocs (+1.30), damn (+1.27), conviction (+1.23)
+  Neutral     : gma (+1.05), real (+0.81), senate (+0.78), who (+0.73), sigh (+0.73), good thing (+0.68), whoa (+0.63), hor (+0.62), it already (+0.61), as if (+0.59)
+  Positive    : finally (+2.69), yay (+1.93), congrats (+1.87), deserved (+1.79), good (+1.62), win (+1.57), only right (+1.53), amen (+1.31), duterte (+1.28), great news (+1.12)
 
-6. UNSUPERVISED ML BONUS: K-MEANS CLUSTERING ON TF-IDF (k=3)
+5. UNSUPERVISED ML BONUS: K-MEANS CLUSTERING ON TF-IDF (k=3)
 ------------------------------------------------------------------------------
-  Cluster 0 (n=132, 6.6%)
-    Sentiment Mix : Negative=9.1%  Neutral=49.2%  Positive=41.7%
-    Top TF-IDF Terms: impeached, house of, by, house, crocs, impeached by, by the, the house
-  Cluster 1 (n=1250, 62.5%)
-    Sentiment Mix : Negative=19.4%  Neutral=33.1%  Positive=47.4%
-    Top TF-IDF Terms: is, the, you, gma, that, to, what, news
-  Cluster 2 (n=618, 30.9%)
-    Sentiment Mix : Negative=24.8%  Neutral=27.0%  Positive=48.2%
-    Top TF-IDF Terms: the, senate, in, the senate, in the, to, it, will
+  Cluster 0 (n=1569, 78.5%)
+    Sentiment Mix   : Negative=39.1%  Neutral=48.9%  Positive=11.9%
+    Top TF-IDF Terms: the, is, you, to, that, of, it, they
+  Cluster 1 (n=146, 7.3%)
+    Sentiment Mix   : Negative=78.8%  Neutral=19.9%  Positive=1.4%
+    Top TF-IDF Terms: impeached, crocs, house of, house, by, of, the house, impeached by
+  Cluster 2 (n=285, 14.2%)
+    Sentiment Mix   : Negative=39.3%  Neutral=52.3%  Positive=8.4%
+    Top TF-IDF Terms: senate, the senate, the, in, in the, in your, it, your dreams
